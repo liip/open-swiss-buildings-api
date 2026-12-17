@@ -57,7 +57,7 @@ final class CoordinatesParser
             $x = (string) $point->x();
             $y = (string) $point->y();
 
-            if ('' === $x || '' === $y) {
+            if (!is_numeric($x) || !is_numeric($y)) {
                 return null;
             }
 
