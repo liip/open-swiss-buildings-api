@@ -3,7 +3,6 @@
 declare(strict_types=1);
 
 use Rector\Caching\ValueObject\Storage\FileCacheStorage;
-use Rector\CodeQuality\Rector\Identical\FlipTypeControlToUseExclusiveTypeRector;
 use Rector\CodingStyle\Rector\Stmt\NewlineAfterStatementRector;
 use Rector\Config\RectorConfig;
 use Rector\Php81\Rector\Property\ReadOnlyPropertyRector;
@@ -27,7 +26,6 @@ return RectorConfig::configure()
     ->withSkip([
         '**/config/bundles.php',
         EventListenerToEventSubscriberRector::class,
-        FlipTypeControlToUseExclusiveTypeRector::class,
         NewlineAfterStatementRector::class,
     ])
     ->withCache(
