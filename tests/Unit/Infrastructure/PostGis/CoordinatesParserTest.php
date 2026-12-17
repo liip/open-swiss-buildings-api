@@ -59,6 +59,8 @@ final class CoordinatesParserTest extends TestCase
         yield ['SRID=2056; POINT EMPTY'];
         yield ['SRID=4326; POINT EMPTY'];
         yield ['SRID=2056; POINT (2682348.561 1248943.136)'];
+        yield ['SRID=4326; POINT (1e9999 1)'];
+        yield ['SRID=4326; POINT (1 -1e9999)'];
     }
 
     #[DataProvider('provideParseWGS84Cases')]
@@ -78,5 +80,6 @@ final class CoordinatesParserTest extends TestCase
     {
         $coord = new Coordinates(latitude: '8.52929', longitude: '47.38623');
         yield [$coord, 'SRID=4326; POINT (47.38623 8.52929)'];
+        yield [new Coordinates(latitude: '0', longitude: '-1.5'), 'SRID=4326; POINT (-1.5 0)'];
     }
 }
